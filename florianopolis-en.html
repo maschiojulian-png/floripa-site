@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florianópolis — The Island of Magic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,600&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#15201b;
+    --paper:#f6f1e6;
+    --paper-deep:#ece1c9;
+    --atlantic:#0e3b3c;
+    --atlantic-deep:#0a2624;
+    --azulejo:#2f6690;
+    --terracotta:#bc5526;
+    --sun:#dfae45;
+    --moss:#5c6f5a;
+    --line:rgba(21,32,27,.18);
+    --line-dark:rgba(246,241,230,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Source Sans 3',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--sun);color:var(--ink);}
+  img{display:block;max-width:100%;}
+  a{color:var(--azulejo);}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{padding:96px 0;}
+  @media(max-width:768px){section{padding:64px 0;}}
+
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.01em;}
+  h2{font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin-bottom:22px;max-width:18ch;}
+  h3{font-size:21px;font-weight:600;margin-bottom:10px;}
+  p{margin-bottom:15px;color:#2b362f;max-width:62ch;}
+  p:last-child{margin-bottom:0;}
+  strong{color:var(--ink);font-weight:600;}
+
+  .kicker{display:flex;align-items:center;gap:16px;margin-bottom:22px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--azulejo);}
+  .kicker i{flex:0 0 auto;width:34px;height:1px;background:var(--azulejo);opacity:.6;}
+  .kicker span{white-space:nowrap;}
+  .band-dark .kicker,.band-accent .kicker{color:var(--sun);}
+  .band-dark .kicker i,.band-accent .kicker i{background:var(--sun);}
+
+  .tile-rule{height:9px;background-image:repeating-linear-gradient(45deg,var(--azulejo) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,var(--azulejo) 0 2px,transparent 2px 9px);opacity:.4;}
+
+  .grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+  @media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+  .photo{width:100%;height:auto;border:1px solid var(--line);}
+  .photo.cover{object-fit:cover;}
+  figure{margin:0;}
+  figcaption{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--moss);margin-top:10px;text-transform:uppercase;}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:
+      linear-gradient(100deg,rgba(10,38,36,.93) 0%,rgba(10,38,36,.72) 38%,rgba(10,38,36,.22) 78%),
+      url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Ponte_Hercilio_Luz_017.JPG/1920px-Ponte_Hercilio_Luz_017.JPG') center/cover no-repeat;
+      padding:140px 0 56px;}
+  .hero-inner{max-width:760px;}
+  .hero .kicker{color:var(--sun);}
+  .hero .kicker i{background:var(--sun);}
+  h1.title{font-size:clamp(54px,9vw,108px);color:#fbf7ee;font-weight:600;line-height:.98;margin-bottom:6px;animation:rise .8s ease both;}
+  .hero-subtitle{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(19px,2.6vw,27px);color:var(--sun);margin-bottom:26px;animation:rise .8s .08s ease both;}
+  .hero-desc{color:rgba(251,247,238,.82);max-width:520px;font-size:16px;animation:rise .8s .16s ease both;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  @media(prefers-reduced-motion:reduce){h1.title,.hero-subtitle,.hero-desc{animation:none;}}
+
+  .stat-strip{display:flex;gap:0;margin-top:46px;flex-wrap:wrap;border-top:1px solid var(--line-dark);}
+  .stat-strip .stat{flex:1;min-width:130px;padding:18px 22px 0 0;border-right:1px solid var(--line-dark);}
+  .stat-strip .stat:last-child{border-right:none;}
+  .stat-num{font-family:'Fraunces',serif;font-size:30px;color:var(--sun);display:block;font-weight:600;}
+  .stat-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(251,247,238,.62);}
+
+  /* ---------- BANDS ---------- */
+  .band-dark{background:var(--atlantic-deep);color:#ece7da;}
+  .band-dark h2,.band-dark h3{color:#fbf7ee;}
+  .band-dark p{color:rgba(236,231,218,.82);}
+  .band-light{background:var(--paper-deep);}
+  .band-accent{background:linear-gradient(180deg,var(--atlantic),var(--atlantic-deep));color:#ece7da;}
+  .band-accent h2,.band-accent h3{color:#fbf7ee;}
+  .band-accent p{color:rgba(236,231,218,.82);}
+
+  /* ---------- DATA STRIP ---------- */
+  .data-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark);border-left:1px solid var(--line-dark);margin-top:40px;}
+  .data-strip .cell{border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:26px 22px;}
+  .data-strip .num{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:var(--sun);display:block;margin-bottom:6px;}
+  .data-strip .desc{font-size:13px;color:rgba(236,231,218,.72);font-family:'JetBrains Mono',monospace;letter-spacing:.01em;line-height:1.5;}
+  @media(max-width:900px){.data-strip{grid-template-columns:repeat(2,1fr);}}
+
+  .data-strip.light{border-color:var(--line);}
+  .data-strip.light .cell{border-color:var(--line);}
+  .data-strip.light .num{color:var(--terracotta);}
+  .data-strip.light .desc{color:var(--moss);}
+
+  /* ---------- MOBILE REFINEMENTS ---------- */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  @media(max-width:600px){
+    body{font-size:16px;}
+    h1.title{margin-bottom:10px;}
+    .hero{padding:110px 0 40px;}
+    th{font-size:10px;padding:10px 10px;white-space:nowrap;}
+    td{padding:11px 10px;font-size:13.5px;}
+    .data-strip{grid-template-columns:repeat(2,1fr);}
+    .data-strip .num{font-size:26px;}
+    .almanac{grid-template-columns:1fr 1fr;}
+    .almanac .season{padding:20px 16px;}
+    .pullquote{font-size:19px;padding-left:20px;}
+    .destination-card .body{padding:20px;}
+  }
+
+  /* ---------- TABLE ---------- */
+  table{width:100%;border-collapse:collapse;margin:36px 0;}
+  th{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:12px 16px;border-bottom:2px solid var(--ink);color:var(--moss);}
+  td{padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;}
+  tr.highlight td{border-left:3px solid var(--terracotta);font-weight:600;background:rgba(188,85,38,.05);}
+  tr.highlight td:first-child{padding-left:13px;}
+
+  .pullquote{border-left:3px solid var(--terracotta);padding:6px 0 6px 28px;margin:36px 0;font-family:'Fraunces',serif;font-style:italic;font-size:23px;line-height:1.4;color:var(--ink);}
+  .pullquote cite{display:block;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:12px;letter-spacing:.04em;color:var(--moss);margin-top:14px;text-transform:uppercase;}
+  .band-dark .pullquote,.band-accent .pullquote{color:#fbf7ee;border-left-color:var(--sun);}
+  .band-dark .pullquote cite,.band-accent .pullquote cite{color:rgba(236,231,218,.65);}
+
+  /* ---------- SPECIMEN CARD ---------- */
+  .specimen{border:1px solid var(--line);position:relative;padding:26px 24px;background:var(--paper);}
+  .specimen::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--terracotta);}
+  .specimen .tag-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);display:block;margin-bottom:10px;}
+  .band-dark .specimen,.band-accent .specimen{background:rgba(246,241,230,.05);border-color:var(--line-dark);}
+  .band-dark .specimen::before,.band-accent .specimen::before{background:var(--sun);}
+  .band-dark .specimen .tag-label,.band-accent .specimen .tag-label{color:var(--sun);}
+  .band-dark .specimen p,.band-accent .specimen p{color:rgba(236,231,218,.82);}
+
+  .specimen-row{border-top:1px solid var(--line);padding:16px 0;}
+  .specimen-row:last-child{border-bottom:1px solid var(--line);}
+  .specimen-row h3{font-size:16px;margin-bottom:3px;}
+  .specimen-row p{font-size:14.5px;color:var(--moss);margin:0;}
+
+  /* ---------- TAGS ---------- */
+  .tags{display:flex;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.02em;color:var(--moss);margin-top:14px;}
+  .tags span{position:relative;padding-right:14px;margin-right:10px;}
+  .tags span:not(:last-child)::after{content:'·';position:absolute;right:-2px;color:var(--terracotta);}
+  .band-dark .tags,.band-accent .tags{color:rgba(236,231,218,.75);}
+
+  /* ---------- BEACH / DESTINATION CARDS ---------- */
+  .compass{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;margin-bottom:14px;}
+  .place-card figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:0;margin-bottom:4px;}
+  .place-card{margin-bottom:0;}
+  .place-card h3{margin-top:14px;margin-bottom:8px;}
+  .place-card p{font-size:14.5px;}
+  .place-badge{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);}
+
+  .destination-card{border:1px solid var(--line);}
+  .destination-card .body{padding:28px;}
+  .destination-card p{font-size:15px;}
+
+  .monogram{width:38px;height:38px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:17px;margin:0 auto 12px;}
+
+  /* ---------- VIDEO ---------- */
+  .video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:1px solid var(--line);margin:36px 0;}
+  .video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
+
+  /* ---------- CLIMATE ALMANAC ---------- */
+  .almanac{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--line-dark);}
+  .almanac .season{padding:28px 22px;border-right:1px solid var(--line-dark);}
+  .almanac .season:last-child{border-right:none;}
+  .almanac .code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sun);letter-spacing:.1em;}
+  .almanac h3{margin:10px 0 4px;font-style:italic;font-weight:400;color:#fbf7ee;}
+  .almanac .range{font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(236,231,218,.6);margin-bottom:10px;display:block;}
+  .almanac p{font-size:13.5px;color:rgba(236,231,218,.78);}
+  @media(max-width:900px){.almanac{grid-template-columns:1fr 1fr;}}
+
+  footer{background:var(--ink);color:rgba(246,241,230,.55);text-align:center;padding:48px 24px;font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:.02em;}
+  footer strong{color:var(--sun);}
+  footer .credit{margin-top:10px;font-size:11.5px;opacity:.7;}
+
+  :focus-visible{outline:2px solid var(--terracotta);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="kicker"><span>Brazil · Santa Catarina · South</span><i></i></div>
+      <h1 class="title">Florianópolis</h1>
+      <div class="hero-subtitle">The Island of Magic</div>
+      <p class="hero-desc">A city that combines the best of the first world with tropical exuberance — paradise beaches, technological innovation, safety, and unmatched quality of life.</p>
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-num">587k</span><span class="stat-label">Residents 2025</span></div>
+        <div class="stat"><span class="stat-num">0.847</span><span class="stat-label">HDI — Top 3 Brazil</span></div>
+        <div class="stat"><span class="stat-num">100+</span><span class="stat-label">Beaches</span></div>
+        <div class="stat"><span class="stat-num">#1</span><span class="stat-label">Municipal competitiveness</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="tile-rule"></div>
+
+<section>
+  <div class="container">
+    <div class="kicker"><span>The city</span><i></i></div>
+    <h2>An island at the edge of the world — and at the top of the rankings</h2>
+    <div class="grid-2">
+      <div>
+        <p>Florianópolis, affectionately nicknamed <strong>Floripa</strong> or the <strong>Island of Magic</strong>, is the capital of the state of Santa Catarina, in southern Brazil. Located on <strong>Santa Catarina Island</strong> — 54 km long, 18 km wide — it is connected to the mainland by three historic bridges, including the iconic <strong>Hercílio Luz Bridge</strong>, opened in 1926.</p>
+        <p>With more than <strong>100 beaches</strong> and <strong>33% of its territory covered by preserved Atlantic Forest</strong>, Florianópolis is one of the rare places on the planet where wild nature and quality urban infrastructure coexist in perfect harmony.</p>
+        <p>The city was settled by <strong>Azoreans</strong> in the 18th century. This heritage pulses through the architecture, the cuisine, the popular festivals, and the hospitable soul of its people.</p>
+      </div>
+      <figure>
+        <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Ponte_Herc%C3%ADlio_Luz_em_Florian%C3%B3polis%2C_Santa_Catarina%2C_Brasil.JPG/1280px-Ponte_Herc%C3%ADlio_Luz_em_Florian%C3%B3polis%2C_Santa_Catarina%2C_Brasil.JPG" alt="Hercílio Luz Bridge">
+        <figcaption>Hercílio Luz Bridge — opened in 1926</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="band-dark">
+  <div class="container" style="padding:96px 28px;">
+    <div class="kicker"><span>Key figures</span><i></i></div>
+    <h2>Florianópolis by the numbers</h2>
+    <div class="data-strip">
+      <div class="cell"><span class="num">R$ 58k</span><span class="desc">GDP per capita — IBGE 2023</span></div>
+      <div class="cell"><span class="num">0.847</span><span class="desc">Municipal HDI — 3rd in Brazil</span></div>
+      <div class="cell"><span class="num">10.7</span><span class="desc">Homicides / 100k — safest capital in Brazil</span></div>
+      <div class="cell"><span class="num">98%</span><span class="desc">School enrollment, ages 6–14</span></div>
+      <div class="cell"><span class="num">R$ 23.6B</span><span class="desc">Total municipal GDP</span></div>
+      <div class="cell"><span class="num">6,000+</span><span class="desc">Tech companies</span></div>
+      <div class="cell"><span class="num">7.4</span><span class="desc">Startups / 1,000 residents — national record</span></div>
+      <div class="cell"><span class="num">#1</span><span class="desc">Municipal competitiveness (CLP) — 3 times running</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="kicker"><span>Global context</span><i></i></div>
+    <h2>Compared to European cities</h2>
+    <p>Florianópolis rivals many European cities in quality of life, HDI, and economic dynamism. The difference? Sunshine, the sea, and a far more affordable cost of living.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>City</th><th>Country</th><th>Population</th><th>HDI</th><th>Strength</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td><strong>Florianópolis</strong></td><td>Brazil</td><td>587,000</td><td>0.847</td><td>100+ beaches, startup capital, subtropical climate</td></tr>
+        <tr><td>Nice</td><td>France</td><td>342,000</td><td>~0.89</td><td>French Riviera, Côte d'Azur</td></tr>
+        <tr><td>Porto</td><td>Portugal</td><td>231,000</td><td>~0.86</td><td>Historic heritage, cuisine</td></tr>
+        <tr><td>Bologna</td><td>Italy</td><td>395,000</td><td>~0.87</td><td>Europe's oldest university</td></tr>
+        <tr><td>Freiburg</td><td>Germany</td><td>230,000</td><td>~0.91</td><td>Green city, Black Forest</td></tr>
+        <tr><td>San Sebastián</td><td>Spain</td><td>188,000</td><td>~0.88</td><td>Award-winning cuisine, enchanting bay</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pullquote">"Florianópolis's HDI (0.847) places it in the very high human development group — the same level as Portugal or Spain as a whole."</div>
+    <div class="grid-2" style="margin-top:40px;">
+      <div class="specimen">
+        <span class="tag-label">Startups</span>
+        <h3>National startup capital</h3>
+        <p>In 2024, President Lula signed federal law 14,955 declaring Florianópolis the National Startup Capital. 7.4 tech companies per 1,000 residents — a national record, ahead of São Paulo and Curitiba.</p>
+      </div>
+      <div class="specimen">
+        <span class="tag-label">Safety</span>
+        <h3>Safest capital in Brazil</h3>
+        <p>10.7 homicides per 100,000 residents — Brazil's safest state capital according to the 2025 Yearbook. The national average is 23. Santa Catarina is the country's safest state.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-light">
+  <div class="container">
+    <section style="padding-top:0;">
+      <div class="kicker"><span>Economy</span><i></i></div>
+      <h2>Brazil's "Silicon Island"</h2>
+      <div class="grid-2">
+        <div>
+          <p>Florianópolis has been nicknamed <strong>"Ilha do Silício"</strong> (Silicon Island) for building an innovation ecosystem that is now a global reference. The tech sector generates <strong>12 billion reais a year</strong>, employs more than 38,000 people, and has grown 85% in four years.</p>
+          <p>In 2025, the <em>Startup Genome</em> report named Florianópolis <strong>one of the world's leading models for mid-sized city startup ecosystems</strong>. Companies like RD Station, HostGator, and Conta Azul were born here.</p>
+          <p>25% of all wealth generated in the municipality comes from technology — a higher share than any other Brazilian state capital.</p>
+          <div class="tags"><span>Technology</span><span>Startups</span><span>Innovation</span><span>Tourism</span><span>Education</span></div>
+        </div>
+        <figure>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Aereal_view_of_Florianopolis_SC_69_03_2006.jpg/1280px-Aereal_view_of_Florianopolis_SC_69_03_2006.jpg" alt="Aerial view of Florianópolis">
+          <figcaption>Aerial view of the island</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="kicker"><span>Discover in pictures</span><i></i></div>
+    <h2>Florianópolis on video</h2>
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/s7OIoMxCPiI" allowfullscreen title="Florianópolis"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="band-accent">
+<div class="tile-rule"></div>
+<div class="container">
+  <section>
+    <div class="kicker"><span>Nature</span><i></i></div>
+    <h2 style="color:#fbf7ee;">More than 100 beaches for every style</h2>
+
+    <div style="margin:44px 0;">
+      <div class="kicker"><span class="compass" style="border-color:var(--sun);color:var(--sun);">N</span><span>Glamour and infrastructure</span><i></i></div>
+      <div class="grid-3">
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Praia_de_Jurer%C3%AA_Internacional.JPG/1280px-Praia_de_Jurer%C3%AA_Internacional.JPG" alt="Jurerê Internacional">
+          <h3>Jurerê Internacional</h3>
+          <p>Luxury beach clubs, award-winning restaurants, international parties. The New York Times named it among the best party destinations in the world.</p>
+        </div>
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Brasil_-_Florian%C3%B3polis_-_Canasvieiras_-_vista_playa_3.jpg/1280px-Brasil_-_Florian%C3%B3polis_-_Canasvieiras_-_vista_playa_3.jpg" alt="Canasvieiras">
+          <h3>Canasvieiras</h3>
+          <p>A favorite with Argentine and Uruguayan tourists. Lively boardwalk, warm waters, family atmosphere, and full infrastructure.</p>
+        </div>
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/9/92/Praia_dos_Ingleses_-_Florian%C3%B3polis%2C_Santa_Catarina%2C_Brazil_-_22_Jan._2010_-_%281%29.jpg" alt="Ingleses">
+          <h3>Ingleses</h3>
+          <p>Long, urbanized, and well equipped. Turquoise-blue sea and moderate waves. Ideal for combining convenience with natural beauty.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:44px 0;">
+      <div class="kicker"><span class="compass" style="border-color:var(--sun);color:var(--sun);">E</span><span>Surf, culture, and lagoon</span><i></i></div>
+      <div class="grid-3">
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Florian%C3%B3polis_SC_Brasil_-_Lagoa_da_Concei%C3%A7%C3%A3o_-_panoramio.jpg/1280px-Florian%C3%B3polis_SC_Brasil_-_Lagoa_da_Concei%C3%A7%C3%A3o_-_panoramio.jpg" alt="Lagoa da Conceição">
+          <h3>Lagoa da Conceição</h3>
+          <p>The cultural heart of the island. Kitesurfing, windsurfing, bars, restaurants, live music. Day and night, the lagoon never stops.</p>
+        </div>
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Praia-Joaquina-Florianopolis.JPG/1280px-Praia-Joaquina-Florianopolis.JPG" alt="Joaquina">
+          <h3>Joaquina</h3>
+          <p>Temple of Brazilian surfing. Powerful waves, dunes for sandboarding. Host of the national surf circuit.</p>
+        </div>
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Praia_Mole_-_Florianopolis_-_Brasil.JPG/1280px-Praia_Mole_-_Florianopolis_-_Brasil.JPG" alt="Praia Mole">
+          <h3>Praia Mole</h3>
+          <p>Floripa's most laid-back beach. Surfers, artists, LGBT+ community. Breathtaking sunsets.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:44px 0;">
+      <div class="kicker"><span class="compass" style="border-color:var(--sun);color:var(--sun);">S</span><span>Preserved nature and Azorean culture</span><i></i></div>
+      <div class="grid-3">
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Praia_do_Campeche_em_Santa_Catarina_-_Brasil.jpg/1280px-Praia_do_Campeche_em_Santa_Catarina_-_Brasil.jpg" alt="Campeche">
+          <h3>Campeche</h3>
+          <p>Wild and great for surfing. Facing Campeche Island — an archaeological site with petroglyphs. The 15-minute boat crossing is unforgettable.</p>
+        </div>
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Lagoinha_do_Leste%2C_Floripa_-_SC.jpg/1280px-Lagoinha_do_Leste%2C_Floripa_-_SC.jpg" alt="Lagoinha do Leste">
+          <h3>Lagoinha do Leste</h3>
+          <p>One of the island's most beautiful beaches. Accessible only by trail (1h30) or boat — a wild cove with a freshwater lagoon right next to the sea.</p>
+        </div>
+        <div class="place-card">
+          <img class="photo cover" style="height:210px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Praia_Ribeir%C3%A3o_da_Ilha_-_Florian%C3%B3polis%2C_SC_01.jpg/1280px-Praia_Ribeir%C3%A3o_da_Ilha_-_Florian%C3%B3polis%2C_SC_01.jpg" alt="Ribeirão da Ilha">
+          <h3>Ribeirão da Ilha</h3>
+          <p>The oyster capital. Azorean colonial houses, waterfront restaurants. A place to slow down and savor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="tile-rule"></div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="kicker"><span>Ecotourism</span><i></i></div>
+    <h2>Trails, forests, and adventure</h2>
+    <div class="grid-2">
+      <div>
+        <p>With <strong>33% of its territory covered by Atlantic Forest</strong> and 11 conservation units, Florianópolis is a paradise for ecotourists. AllTrails has logged <strong>157 trails</strong> for every kind of hiker.</p>
+        <div style="margin-top:20px;">
+          <div class="specimen-row"><h3>Lagoinha do Leste</h3><p>Moderate difficulty · ~6 km · Ocean view + freshwater lagoon.</p></div>
+          <div class="specimen-row"><h3>Naufragados</h3><p>~4 km · Historic lighthouse, wild beach, petroglyphs.</p></div>
+          <div class="specimen-row"><h3>Morro da Lagoa</h3><p>360° view of the lagoon, Joaquina, and the ocean. Ideal for paragliding.</p></div>
+          <div class="specimen-row"><h3>Morro do Gravatá</h3><p>The most accessible. Panoramic view of downtown and the bridges.</p></div>
+        </div>
+      </div>
+      <figure>
+        <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Ponte_da_trilha_para_a_praia_do_Mo%C3%A7ambique_-_Florian%C3%B3polis.jpg/1280px-Ponte_da_trilha_para_a_praia_do_Mo%C3%A7ambique_-_Florian%C3%B3polis.jpg" alt="Trail through the Atlantic Forest">
+        <figcaption>Trail to Moçambique beach</figcaption>
+        <p style="margin-top:14px;">Adventure sports: surfing, windsurfing, kitesurfing, SUP, kayaking, paragliding, sandboarding, diving, and zip-lining.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="band-dark">
+  <div class="container">
+    <section>
+      <div class="kicker"><span>Identity</span><i></i></div>
+      <h2>Azorean culture and seafood cuisine</h2>
+      <div class="grid-2">
+        <div>
+          <p>Florianópolis's soul was shaped by <strong>18th-century Azorean settlers</strong>. This heritage lives on in the architecture, the festivals, and the <strong>unmatched cuisine</strong>: locally farmed oysters (80% of national production!), grilled shrimp, tainha (mullet), fish broths, and fresh seafood from the Public Market.</p>
+          <p>The <strong>Florianópolis Public Market</strong> is the gastronomic and cultural heart of the city — live music on Fridays, historic restaurants, local crafts, all social classes mingling together.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="specimen"><span class="tag-label">Heritage</span><h3>Santo Antônio de Lisboa</h3><p>A preserved Azorean village. Colonial architecture, the oyster route, magical sunsets.</p></div>
+          <div class="specimen"><span class="tag-label">Traditions</span><h3>Popular festivals</h3><p>Boi de Mamão, Terno de Reis, Festa do Divino, Franklin Cascaes's witch legends.</p></div>
+          <div class="specimen"><span class="tag-label">History</span><h3>Built memory</h3><p>Anhatomirim Fortress (1739), the Cathedral, the Victor Meirelles Museum, colonial houses.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="kicker"><span>Education</span><i></i></div>
+    <h2>A hub of knowledge</h2>
+    <div class="grid-2">
+      <div>
+        <p>Florianópolis's education system is one of the pillars supporting its high HDI. With a school enrollment rate of <strong>98.18%</strong> among 6–14 year-olds — close to universal coverage — the city invests continuously in teaching quality.</p>
+        <p>The <strong>Federal University of Santa Catarina (UFSC)</strong> is one of the country's best universities, consistently ranking in the national top 5, with international recognition in engineering, medicine, and computer science.</p>
+        <p><strong>UDESC</strong> (Santa Catarina State University) rounds out the landscape, along with dozens of quality private colleges that attract students from all over Brazil.</p>
+        <p>This solid academic foundation feeds the city's tech ecosystem — most Floripa startups grew out of UFSC research and locally trained talent.</p>
+      </div>
+      <div class="specimen">
+        <span class="tag-label">UFSC</span>
+        <h3>Federal University of Santa Catarina</h3>
+        <p>Founded in 1960, UFSC is a national reference in research and innovation. Its nanotechnology labs, such as LINDEN, conduct research with global reach. It trains more than 5,000 new professionals a year across every field of knowledge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-light">
+<section>
+  <div class="container">
+    <div class="kicker"><span>Way of life</span><i></i></div>
+    <h2>The Floripa lifestyle</h2>
+    <figure>
+      <img class="photo cover" style="height:420px;width:100%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Panoramica_Praia_Mole_-_Florianopolis_-_Brasil_%28cropped%29.JPG/1280px-Panoramica_Praia_Mole_-_Florianopolis_-_Brasil_%28cropped%29.JPG" alt="Praia Mole, panorama">
+    </figure>
+    <div class="grid-3" style="margin-top:40px;">
+      <div class="specimen-row"><h3>Active city</h3><p>One of the highest rates of sports participation in Brazil. Cyclists, runners, and surfers are part of everyday scenery.</p></div>
+      <div class="specimen-row"><h3>Subtropical climate</h3><p>Hot summers (25–35°C), mild winters (10–20°C). You can surf year-round.</p></div>
+      <div class="specimen-row"><h3>Real work-life balance</h3><p>Coding in the morning, surfing in the afternoon, oysters for dinner. This isn't marketing — it's daily life for tens of thousands of professionals.</p></div>
+      <div class="specimen-row"><h3>Welcoming community</h3><p>Azorean hospitality shows up in neighborhoods with their own distinct identity. Floripa retains 96% of the professionals who settle there.</p></div>
+      <div class="specimen-row"><h3>Nature built in</h3><p>Atlantic Forest trails are minutes from downtown. 11 conservation units protect this exceptional natural heritage.</p></div>
+      <div class="specimen-row"><h3>Connectivity</h3><p>Hercílio Luz International Airport — direct flights to major capitals. 1h15 from São Paulo, international flights in high season.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section>
+  <div class="container">
+    <div class="kicker"><span>Neighborhoods and areas</span><i></i></div>
+    <h2>Every corner has its own personality</h2>
+    <div class="grid-2">
+      <div>
+        <div class="specimen-row"><h3>Historic Center</h3><p>Administrative and cultural heart. Public Market, Praça XV, the Cathedral, lively nightlife along Beira-Mar Norte. The place where it all starts.</p></div>
+        <div class="specimen-row"><h3>Lagoa da Conceição</h3><p>The island's coolest neighborhood. A mix of artists, surfers, startup founders, and foreigners. Trendy bars, craft markets, water sports, and lively nightlife.</p></div>
+        <div class="specimen-row"><h3>Jurerê Internacional</h3><p>The most coveted neighborhood. Planned urban design, luxury villas without walls, iconic beach clubs. The New York Times named Jurerê among the best party destinations in the world.</p></div>
+        <div class="specimen-row"><h3>Campeche</h3><p>The tech generation's neighborhood. Young, creative, with dunes right next to the houses. Excellent food scene and easy access to the island's wildest beaches.</p></div>
+        <div class="specimen-row"><h3>Santo Antônio de Lisboa</h3><p>The neighborhood time preserved. Azorean houses, fishermen, the oyster route, and Floripa's most beautiful sunset. A bucolic retreat 15 minutes from downtown.</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Mercado_P%C3%BAblico_de_Florian%C3%B3polis_%283886761127%29.jpg/1280px-Mercado_P%C3%BAblico_de_Florian%C3%B3polis_%283886761127%29.jpg" alt="Florianópolis Public Market">
+        <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Florian%C3%B3polis_SC_Brasil_-_Lagoa_da_Concei%C3%A7%C3%A3o_-_panoramio.jpg/1280px-Florian%C3%B3polis_SC_Brasil_-_Lagoa_da_Concei%C3%A7%C3%A3o_-_panoramio.jpg" alt="Lagoa da Conceição">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-accent">
+  <div class="container">
+    <section>
+      <div class="kicker"><span>Climate</span><i></i></div>
+      <h2 style="color:#fbf7ee;">Four seasons, endless possibilities</h2>
+      <div class="almanac">
+        <div class="season">
+          <span class="code">DJF</span>
+          <h3>Summer</h3>
+          <span class="range">25–35°C</span>
+          <p>High season, crowded beaches, parties, and plenty of sun.</p>
+        </div>
+        <div class="season">
+          <span class="code">MAM</span>
+          <h3>Autumn</h3>
+          <span class="range">18–25°C</span>
+          <p>Fewer tourists, calm sea, perfect weather for hiking.</p>
+        </div>
+        <div class="season">
+          <span class="code">JJA</span>
+          <h3>Winter</h3>
+          <span class="range">10–20°C</span>
+          <p>Mullet fishing season, the locals' city, low prices.</p>
+        </div>
+        <div class="season">
+          <span class="code">SON</span>
+          <h3>Spring</h3>
+          <span class="range">18–28°C</span>
+          <p>The sea warms up, empty beaches, the locals' secret.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section style="text-align:left;">
+  <div class="container">
+    <div class="kicker"><span>In summary</span><i></i></div>
+    <h2 style="max-width:28ch;">Why Florianópolis is a first-world city</h2>
+    <div class="pullquote" style="max-width:700px;">"For the third time running, Florianópolis ranks first in the 2025 Municipal Competitiveness Ranking — with distinction in Innovation, Human Capital, and Healthcare Quality."<cite>CLP (Public Leadership Center), 2025</cite></div>
+    <div class="data-strip light" style="margin-top:48px;">
+      <div class="cell"><span class="num">#1</span><span class="desc">Competitiveness among Brazilian state capitals</span></div>
+      <div class="cell"><span class="num">10.7</span><span class="desc">Safest capital in Brazil — 2025</span></div>
+      <div class="cell"><span class="num">Law 14,955</span><span class="desc">National startup capital — 2024</span></div>
+      <div class="cell"><span class="num">100+</span><span class="desc">Beaches for every style</span></div>
+      <div class="cell"><span class="num">33%</span><span class="desc">Of the territory in preserved Atlantic Forest</span></div>
+      <div class="cell"><span class="num">0.847</span><span class="desc">HDI — Top 3 in Brazil, European level</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="band-dark">
+  <div class="container" style="padding:60px 28px;text-align:center;">
+    <div class="kicker" style="justify-content:center;"><span>Region</span></div>
+    <h2 style="color:#fbf7ee;margin:0 auto 16px;text-align:center;">Santa Catarina around Floripa</h2>
+    <p style="max-width:560px;margin:0 auto;text-align:center;">Florianópolis isn't meant to be visited alone. Extraordinary towns surround it, each with its own distinct identity and personality.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="kicker"><span>Neighboring destinations</span><i></i></div>
+    <h2>Explore the region</h2>
+    <p>Less than 2 hours from Florianópolis, spectacular destinations await — from the luxury of Balneário Camboriú to the turquoise waters of Bombinhas, by way of Blumenau's European charm.</p>
+
+    <div class="grid-2" style="margin-top:48px;gap:32px;">
+
+      <div class="destination-card">
+        <img class="photo cover" style="height:240px;width:100%;border-bottom:1px solid var(--line);" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Balneario_Camboriu_aerea.JPG/1280px-Balneario_Camboriu_aerea.JPG" alt="Balneário Camboriú">
+        <div class="body">
+          <span class="place-badge">~90 min from Floripa</span>
+          <h3 style="margin-top:8px;">Balneário Camboriú</h3>
+          <p>Nicknamed the <strong>"Brazilian Dubai,"</strong> one of the most vertical cities in the world. Its luxury skyscrapers overlook a magnificent central beach with a boardwalk that rivals Europe's finest.</p>
+          <p>The city has Latin America's <strong>longest cable car</strong> — the Unipraias Aerial Gondola. Elegant beach clubs, international-caliber restaurants, sophisticated nightlife that rivals Ibiza.</p>
+          <div class="tags"><span>150k residents</span><span>Cable car</span><span>Central beach</span><span>Nightlife</span></div>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img class="photo cover" style="height:240px;width:100%;border-bottom:1px solid var(--line);" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Praia_Quatro_Ilhas_Bombinhas.jpg/1280px-Praia_Quatro_Ilhas_Bombinhas.jpg" alt="Bombinhas">
+        <div class="body">
+          <span class="place-badge">~1h from Floripa</span>
+          <h3 style="margin-top:8px;">Bombinhas</h3>
+          <p>One of the towns with the <strong>clearest waters in Brazil</strong>. Its 36 beaches offer shades of blue and turquoise reminiscent of the Mediterranean. The nearby Arvoredo Marine Biological Reserve is home to turtles, groupers, and exceptional biodiversity.</p>
+          <p>A national reference for <strong>scuba diving</strong>. Controlled development that preserves nature — a paradise for those seeking authenticity and wild beauty.</p>
+          <div class="tags"><span>Diving</span><span>36 beaches</span><span>Marine reserve</span><span>Crystal-clear waters</span></div>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img class="photo cover" style="height:240px;width:100%;border-bottom:1px solid var(--line);" src="https://upload.wikimedia.org/wikipedia/commons/8/86/Casas_em_estilo_enxaimel.jpg" alt="Blumenau, half-timbered architecture">
+        <div class="body">
+          <span class="place-badge">~1h30 from Floripa</span>
+          <h3 style="margin-top:8px;">Blumenau</h3>
+          <p>In Santa Catarina's <strong>European Valley</strong>, Blumenau looks as if it were lifted straight out of Germany. Founded in 1850 by German settlers, it preserves authentic half-timbered architecture and the famous <strong>Oktoberfest</strong> — the world's second-largest after Munich's.</p>
+          <p>An important industrial and technology hub, home to companies like WEG (one of the world's largest electric motor manufacturers). European charm, brewing tradition, and economic modernity.</p>
+          <div class="tags"><span>Oktoberfest</span><span>German architecture</span><span>Industrial hub</span><span>350k residents</span></div>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img class="photo cover" style="height:240px;width:100%;border-bottom:1px solid var(--line);" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Porto_de_Itaja%C3%AD%2C_Santa_Catarina_-_2021.jpg/1280px-Porto_de_Itaja%C3%AD%2C_Santa_Catarina_-_2021.jpg" alt="Port of Itajaí">
+        <div class="body">
+          <span class="place-badge">~1h from Floripa</span>
+          <h3 style="margin-top:8px;">Itajaí &amp; Navegantes</h3>
+          <p>Itajaí is home to <strong>Brazil's largest commercial port</strong> by container volume — a logistics hub of international scale. The city hosts giants like Havan and is a dynamic business center.</p>
+          <p>Navegantes, across the river (reachable by ferry), offers <strong>calmer beaches</strong> and a serene setting. The region has the <strong>International Airport</strong>, which serves all of northern Santa Catarina.</p>
+          <div class="tags"><span>Brazil's #1 port</span><span>Intl. airport</span><span>Calm beaches</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="border:1px solid var(--line);padding:40px;margin-top:48px;">
+      <h3 style="text-align:center;margin-bottom:32px;">The region at a glance</h3>
+      <div class="grid-4">
+        <div style="text-align:center;"><div class="monogram">FL</div><strong>Florianópolis</strong><p style="font-size:13px;color:var(--moss);margin-top:8px;">Capital, culture, tech, 100+ beaches</p></div>
+        <div style="text-align:center;"><div class="monogram">BC</div><strong>Balneário Camboriú</strong><p style="font-size:13px;color:var(--moss);margin-top:8px;">Luxury, skyscrapers, nightlife</p></div>
+        <div style="text-align:center;"><div class="monogram">BO</div><strong>Bombinhas</strong><p style="font-size:13px;color:var(--moss);margin-top:8px;">Crystal waters, diving, nature</p></div>
+        <div style="text-align:center;"><div class="monogram">BL</div><strong>Blumenau</strong><p style="font-size:13px;color:var(--moss);margin-top:8px;">German culture, Oktoberfest</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>FLORIANÓPOLIS — SANTA CATARINA ISLAND · BRAZIL · SOUTH</p>
+  <p style="margin-top:8px;">Sources: IBGE, CLP, Startup Genome, MySide, ACATE, Seplan SC · <strong>The Island of Magic</strong></p>
+  <p class="credit">Photographs: Wikimedia Commons, CC BY-SA / public domain licenses.</p>
+</footer>
+
+</body>
+</html>
